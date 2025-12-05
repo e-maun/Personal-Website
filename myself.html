@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advanced Bootstrap Example</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      padding-top: 56px;
+    }
+    .hero {
+      background-color: #2e3236;
+      padding: 10rem 0;
+      padding-bottom: 20rem;
+      text-align: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    #Family {
+       background-color: #2e3236;
+       text-align: center;
+       padding: 10rem 0;
+       padding-bottom: 50rem;
+       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    #gallery {
+      background-color: #2e3236;
+      text-align: center;
+      padding: 10rem 0;
+      padding-bottom: 50rem;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    #eyy {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    cursor: pointer;
+    border-radius: 50%; /* keep it circular */
+    background-color: rgba(144, 0, 255, 0.3); /* subtle color overlay */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-shadow: 0 0 25px rgba(255, 34, 244, 0.7);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+
+  #eyy:hover {
+    transform: scale(1.05); /* slightly larger */
+    background-color: rgba(144, 0, 255, 0.3); /* subtle color overlay */
+    box-shadow: 0 0 25px rgba(255, 34, 244, 0.7); /* soft glowing effect */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  #mainCarousel img {
+    max-height: 400px;   /* limits vertical size */
+    width: 100%;         /* keeps full width of carousel container */
+    object-fit: cover;   /* maintains aspect ratio and crops overflow */
+  }
+/* FLIP CARD */
+.flip-card {
+  background: transparent;
+  width: 100%;
+  height: 350px;
+  perspective: 1000px; 
+  cursor: pointer;
+}
+.flip-card:hover {
+  transform: scale(1.05);       /* grows slightly */
+  box-shadow: 0 0 25px rgba(144, 0, 255, 0.7); /* glowing effect */
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* FRONT & BACK SHARED */
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  background: white;
+}
+
+
+/* BACK SIDE */
+.flip-card-back {
+  background: white;
+  color: black;
+  transform: rotateY(180deg);
+  border-radius: 8px;
+}
+.col-md-4 {
+  overflow: visible;
+}
+.card:hover {
+  transform: scale(1.09);  
+  box-shadow: 0 0 30px 15px rgba(144, 0, 255, 0.7); /* strong glow */
+  transition: transform 0.3s, box-shadow 0.3s;
+  z-index: 10;
+}
+
+
+  
+  </style>
+</head>
+<body  class="bg-dark"
+      data-bs-spy="scroll"
+      data-bs-target="#navbarNav"
+      data-bs-offset="100"
+      tabindex="0">
+
+   <!-- 🔹 NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Welcome to my site</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#myself">My Self</a></li>
+          <li class="nav-item"><a class="nav-link" href="#Family">My Family</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">My Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="http://www.facebook.com" data-bs-toggle="modal" data-bs-target="#contactModal">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Myself -->
+  <!-- 🔹 HERO SECTION -->
+  <section id="myself" class="hero text-white">
+    <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- LEFT SIDE: IMAGE -->
+      <div id="div_doodle"  class="col-md-4 text-center">
+        <img id="eyy" src="images/eyy_me.jpg" 
+             class="img-fluid rounded-circle">
+             <p>Click me, let’s time travel</p>
+      </div>
+
+      <!-- RIGHT SIDE: TEXT -->
+      <div class="col-md-8">
+        <h1 class="display-4 fw-bold">So… you’re interested in me, huh?😏</h1>
+        <p class="lead">
+         My full name is Lance Emmanuel P. Maun, and I’m a BSIT student at Angeles University Foundation, located in Angeles City, Pampanga.
+         I’m curious about a lot of things, but what interests me the most is cinematography and photography(check <b>MyGallery</b> for my collections of images). I just love capturing random moments and taking pictures of things that mesmerize me, like nature. I also enjoy listening to music, and while making this website, there’s a 100% chance I’m listening to a song.
+         As of now, I’m still honing my skills in technology, so I can’t yet say exactly where I’m really good at but im trying my best to learn new things every single day. </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+ <!-- Myfamily -->
+<section id="Family"class="text-white py-5">
+ <h2  class="text-white">-----Meet my Family-----</h2>
+
+
+<!-- 🔹 CAROUSEL -->
+  <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="images/sibling.jpg" class="d-block w-100" alt="Slide 1">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>This is my older sisters</h5>
+          <p>I'm the youngest :)</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="images/Parent.jpg" class="d-block w-100" alt="Slide 2">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>This are my Parent</h5>
+          <p>My parents are really hardworking..</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="images/GP_father.jpg" class="d-block w-100" alt="Slide 3">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>This are my grandparent, parent of my father</h5>
+          <p>They are really amazing.</p>
+        </div>
+      </div>
+        <div class="carousel-item">
+        <img src="images/GM_mother.jpg" class="d-block w-100" alt="Slide 4">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>This is my grandmother, mother of my mom</h5>
+          <p>She's also amazing.</p>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</section>
+
+<!-- MyGallery -->
+
+<section id="gallery" class=" text-white py-5">
+    <div class="container">
+      <h2 class="text-center mb-4">-----Explore my multimedia: photos and videos I captured-----</h2>
+      <p><b>Note:</b> All photographs and videos featured on this section of this website were personally captured by me. Flip the cards for more info especially the birds😉.</p>
+      <div class="row g-4">
+        <div class="col-md-4"> <!-- 1st card -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+    
+           <!-- FRONT SIDE -->
+             <div class="flip-card-front">
+            <img src="images/a_Use_the_model_1_24sc.png" width="255" height="255" class="card-img-top" alt="AI Generated">
+            <div class="card-body text-dark">
+           <h5 class="card-title">This is AI Generated</h5>
+           <p class="card-text">Click the card to see the AI & prompt I used.</p>
+      </div>
+    </div>
+
+    <!-- BACK SIDE -->
+    <div class="flip-card-back">
+      <div class="p-3">
+        <img src="images/aMA2X2GNHVfTO1vZ_LMArena_Cover.png" width="255" height="100">
+        <h5>AI Prompt Used</h5>
+        <p>  
+          "Use the model 1/24scale in the illustration, in a realistic style and environment. 
+          Place the figure on a computer desk, using circular transparent acrylic base without any text.
+          On the computer screen, display the 3D modeling process of the figure. Next to the computer screen, 
+          place a Tamiya-style toy packaging box printed with the original artwork 8k resolution realistic"
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+        </div>
+        <div class="col-md-4"> <!-- 2nd card -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+    
+           <!-- FRONT SIDE -->
+             <div class="flip-card-front">
+            <img src="images/2025042923050178 (2).jpg" width="255" height="255" class="card-img-top" alt="AI Generated">
+            <div class="card-body text-dark">
+           <h5 class="card-title">Rainwater Park</h5>
+           <p class="card-text">Click the card for more info.</p>
+      </div>
+    </div>
+
+    <!-- BACK SIDE -->
+    <div class="flip-card-back">
+      <div class="p-3">
+        
+        <h5>Rainwater Park</h5>
+        <p>  
+          The Rainwater Park in <b>Capital Town, San Fernando, Pampanga</b> is a beautifully landscaped 
+          two-hectare green space that doubles as an ecological flood-control basin. 
+          It features a lagoon, playground, mini football field, amphitheater, and viewing deck.
+        </p>
+        <p>
+          I took this shot while we were filming back in Senior High School. 
+          I was really captivated by the beauty of the place, and the sunset made it even more stunning. 
+          The warm colors, the calm atmosphere, and the natural scenery all came together perfectly in that moment.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+        </div>
+        <div class="col-md-4"> <!-- 3rd card -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+    
+           <!-- FRONT SIDE -->
+             <div class="flip-card-front">
+            <video class="card-img-top" width="255" height="255" controls
+            src="images/Hailuo_Video_Create a 15-second cartoon-sty_449422920394129410.mp4" type="video/mp4">
+            </video>
+            <div class="card-body text-dark">
+           <h5 class="card-title">This is AI Generated Video</h5>
+           <p class="card-text">Click the card to see the AI & prompt I used.</p>
+      </div>
+    </div>
+
+    <!-- BACK SIDE -->
+    <div class="flip-card-back">
+      <div class="p-3">
+        <img src="images/hailuo-ai-logo.jpg" width="255" height="85">
+        <h5>AI Prompt Used</h5>
+        <p>  
+          "Create a 15-second cartoon-style video of a young guy with middle-part hair coding on his laptop. 
+          Make it funny: he types confidently, then the screen shows a huge red ERROR. His eyes widen, he panics,
+           smashes random keys, the laptop shakes, and tiny cartoon ‘stress lines’ pop around his head. He pulls his hair softly, 
+           leans back dramatically, then goes back to typing with exaggerated determination. Keep the animation smooth, playful, and comedic."
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+        </div>
+        <div class="col-md-4"> <!-- 4th card -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+    
+           <!-- FRONT SIDE -->
+             <div class="flip-card-front">
+            <img src="images/Messenger_creation_C85477B4-39A4-476D-B3ED-67E13B3932E5.jpeg" width="255" height="255" class="card-img-top" alt="AI Generated">
+            <div class="card-body text-dark">
+           <h5 class="card-title">Little Egret</h5>
+           <p class="card-text">Click the card for more info.</p>
+      </div>
+    </div>
+
+    <!-- BACK SIDE -->
+    <div class="flip-card-back">
+      <div class="p-3">
+        <h5>Little Egret</h5>
+        <p>  
+         This is a Little Egret <i>egretta garzetta</i>, a small white heron commonly found in wetlands,
+         rivers, and rice fields, including in the Philippines.
+         I took this shot when I just woke up and looked out my window, and there it was, hunting for food. 
+         By the way, those green leaves aren’t grass, they’re rice plants.
+        </p>
+
+        <p class="mt-3"> What did this bird say when it didn’t achieve its dream?</p>
+        <div class="dropdown">
+      <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        What?
+      </button>
+      <ul class="dropdown-menu">
+        <li><span class="dropdown-item">I have a little egret! 🐦</span></li>
+      </ul>
+    </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+        </div>
+        <div class="col-md-4"> <!-- 5th card -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+    
+           <!-- FRONT SIDE -->
+             <div class="flip-card-front">
+            <img src="images/IMG_20250427_101745.jpg" width="255" height="255" class="card-img-top" alt="AI Generated">
+            <div class="card-body text-dark">
+           <h5 class="card-title">Palakol River</h5>
+           <p class="card-text">Click the card for more info.</p>
+      </div>
+    </div>
+
+    <!-- BACK SIDE -->
+    <div class="flip-card-back">
+      <div class="p-3">
+        <h5>Palakol River</h5>
+        <p>  
+         The Palakol River is in <b>Floridablanca, Pampanga</b>, and I love how calm and beautiful the place feels.
+         I took this shot while filming our short film in Senior High, and it was such a fun experience going 
+         there with my classmates and exploring the river together even though i got sunburn.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+        </div>
+        <div class="col-md-4"> <!-- 6th card -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+    
+           <!-- FRONT SIDE -->
+             <div class="flip-card-front">
+            <img src="images/Messenger_creation_D531DA15-E564-415A-9E72-3A6EDF38FA4A.jpeg" width="255" height="255" class="card-img-top" alt="AI Generated">
+            <div class="card-body text-dark">
+           <h5 class="card-title">Sunset </h5>
+           <p class="card-text">Click the card for more info.</p>
+      </div>
+    </div>
+
+    <!-- BACK SIDE -->
+    <div class="flip-card-back">
+      <div class="p-3">
+        <h5>Just a Beautiful Sunset</h5>
+        <p>  
+          This is just a beautiful sunset taken while buying tube ice. The power line ruined it big time.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+        </div>
+        <div class="col-md-4"> <!-- 7th card -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+    
+           <!-- FRONT SIDE -->
+             <div class="flip-card-front">
+            <img src="images/IMG_20241115_200336.jpg" width="255" height="255" class="card-img-top" alt="AI Generated">
+            <div class="card-body text-dark">
+           <h5 class="card-title">The Moon</h5>
+           <p class="card-text">Click the card for more info.</p>
+      </div>
+    </div>
+
+    <!-- BACK SIDE -->
+    <div class="flip-card-back">
+      <div class="p-3">
+        <h5>The Moon</h5>
+        <p>  
+          This shot turned out unexpectedly good it’s not perfect, but definitely not bad,
+           especially since I only used my phone camera i only tried it.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+        </div>
+       <div class="col-md-4"> <!-- 8th card -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+    
+           <!-- FRONT SIDE -->
+             <div class="flip-card-front">
+            <img src="images/IMG_20240927_180909.jpg" width="255" height="255" class="card-img-top" alt="AI Generated">
+            <div class="card-body text-dark">
+           <h5 class="card-title">Golden Moments</h5>
+           <p class="card-text">Click the card for more info.</p>
+      </div>
+    </div>
+
+    <!-- BACK SIDE -->
+    <div class="flip-card-back">
+      <div class="p-3">
+        <h5>Golden Moments</h5>
+        <p>  
+         I captured this sunset with my two friends. The trees blocked our view at first, 
+         so we wandered to a quiet road nearby. In that peaceful moment, just the three of us, the world felt still,
+         and watching the sky together became something rare and unforgettable.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+        </div>
+        <div class="col-md-4"> <!-- 9th card -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+    
+           <!-- FRONT SIDE -->
+             <div class="flip-card-front">
+            <img src="images/IMG_20250411_110049.jpg" width="255" height="255" class="card-img-top" alt="AI Generated">
+            <div class="card-body text-dark">
+           <h5 class="card-title">Philippine Flag</h5>
+           <p class="card-text">Click the card for more info.</p>
+      </div>
+    </div>
+
+    <!-- BACK SIDE -->
+    <div class="flip-card-back">
+      <div class="p-3">
+        <h5>Philippine Flag</h5>
+        <p>  
+         I took this shot while filming in Senior High School. As I went to buy something to eat and drink,
+         I noticed the flag waving in the wind. I wished it had been fully extended at the top while I took the 
+         photo it would have looked even cooler but I still love how the motion and colors came out. This was captured at the
+        <b>Pampanga Provincial Capitol</b>.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+        </div>
+        <div class="col-md-4"> <!-- 10th card -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+    
+           <!-- FRONT SIDE -->
+             <div class="flip-card-front">
+            <img src="images/IMG_20240809_185040.jpg" width="255" height="255" class="card-img-top" alt="AI Generated">
+            <div class="card-body text-dark">
+           <h5 class="card-title">Gold & Black</h5>
+           <p class="card-text">Click the card for more info.</p>
+      </div>
+    </div>
+
+    <!-- BACK SIDE -->
+    <div class="flip-card-back">
+      <div class="p-3">
+        <h5>Gold & Black</h5>
+        <p>  
+         There’s no really a story to tell here, I just saw the sunset 
+         and took a picture of it. For me, sunsets are a simple reminder 
+         that after every long day comes night.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+        </div>
+        <div class="col-md-4"> <!-- 11th card -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+    
+           <!-- FRONT SIDE -->
+             <div class="flip-card-front">
+            <img src="images/IMG_20221108_175938 (2).jpg" width="255" height="255" class="card-img-top" alt="AI Generated">
+            <div class="card-body text-dark">
+           <h5 class="card-title">Fulgens Reflexio</h5>
+           <p class="card-text">Click the card for more info.</p>
+      </div>
+    </div>
+
+    <!-- BACK SIDE -->
+    <div class="flip-card-back">
+      <div class="p-3">
+        <h5>Fulgens Reflexio</h5>
+        <p>  
+          This is my favorite sunset picture I’ve ever taken, and I named it 
+          <b>Fulgens Reflexio</b>, which is Latin for 'Shining Reflection' in English.
+          I took this shot while the farmers were working their land, preparing to plant rice seeds.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+        </div>
+        <div class="col-md-4"> <!-- 12th card -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+    
+           <!-- FRONT SIDE -->
+             <div class="flip-card-front">
+            <video class="card-img-top" width="255" height="255" controls
+            src="images/lv_0_20250405013930.mp4" type="video/mp4">
+            </video>
+            <div class="card-body text-dark">
+           <h5 class="card-title">"Nakauwi Na"</h5>
+           <p class="card-text">Click the play and unmute button to hear the sound. <br>Click the card for more info.</p>
+      </div>
+    </div>
+
+    <!-- BACK SIDE -->
+    <div class="flip-card-back">
+      <div class="p-3">
+        <h5>"Nakauwi Na"</h5>
+        <p>  
+          I really love this video, and you might be wondering why I chose this song out of
+           millions in the world. It's because I recorded the video while we were on our way home 
+           from a family gathering, hence the song is 'Nakauwi Na' by the band Ang Bandang Shirley.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+        </div>
+        <div class="col-md-4"> <!-- 13th card -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+    
+           <!-- FRONT SIDE -->
+             <div class="flip-card-front">
+            <img src="images/IMG_7703.JPG" width="255" height="255" class="card-img-top" alt="AI Generated">
+            <div class="card-body text-dark">
+           <h5 class="card-title">The Moon & Jupiter</h5>
+           <p class="card-text">Click the card for more info.</p>
+      </div>
+    </div>
+
+    <!-- BACK SIDE -->
+    <div class="flip-card-back">
+      <div class="p-3">
+        <h5>The Moon & Jupiter</h5>
+        <p>  
+          Try to zoom in to see the Moon and what I think is Jupiter. I’m not completely sure 
+          it’s Jupiter, I just saw a TikTok video saying it’s visible from Earth, so I tried to capture it.
+           By the way, to me, it almost looks like this photo was taken from space, which is really cool.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+        </div>
+        <div class="col-md-4"> <!-- 14th card -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+    
+           <!-- FRONT SIDE -->
+             <div class="flip-card-front">
+            <img src="images/2025041521540693.jpg" width="255" height="255" class="card-img-top" alt="AI Generated">
+            <div class="card-body text-dark">
+           <h5 class="card-title">Long-tailed Shrike</h5>
+           <p class="card-text">Click the card for more info.</p>
+      </div>
+    </div>
+
+    <!-- BACK SIDE -->
+    <div class="flip-card-back">
+      <div class="p-3">
+        <h5>Long-tailed Shrike</h5>
+        <p>  
+         This shot was taken at <b>Pampanga Provincial Capitol</b> while we were
+          filming in Senior High. This bird is a Long-tailed Shrike (<i>Lanius schach</i>), 
+          part of the Laniidae family. They’re small hunters with black, white, and rusty colors, 
+          often seen sitting in open areas looking for insects, small birds, or lizards. You can find 
+          them all over Asia, including the Philippines.
+        </p>
+         <p class="mt-3"> Why other birds panic when they saw this bird?</p>
+        <div class="dropdown">
+      <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        Why?
+      </button>
+      <ul class="dropdown-menu">
+        <li><span class="dropdown-item">Because its a shrike! 🦈</span></li>
+      </ul>
+    </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+        </div>
+       <div class="col-md-4"> <!-- 15th card -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+    
+           <!-- FRONT SIDE -->
+             <div class="flip-card-front">
+            <img src="images/received_1415370069234288.jpeg" width="255" height="255" class="card-img-top" alt="AI Generated">
+            <div class="card-body text-dark">
+           <h5 class="card-title">Golden Brush</h5>
+           <p class="card-text">Click the card for more info.</p>
+      </div>
+    </div>
+
+    <!-- BACK SIDE -->
+    <div class="flip-card-back">
+      <div class="p-3">
+        <h5>Golden Brush</h5>
+        <p>  
+          This is also just a sunset i took back then, and for me it looks like a painting.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+  
+  </section>
+
+  
+
+
+   <!-- 🔹 CONTACT MODAL -->
+  <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="contactModalLabel">Contact Us</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="mb-3">
+              <label for="name" class="form-label">Name</label>
+              <input type="text" class="form-control" id="name" required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" required>
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <textarea class="form-control" id="message" rows="3" required></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+   <!-- 🔹 FOOTER -->
+  <footer class="bg-dark text-white text-center py-3">
+    <p class="mb-0">© Emmanuel Maun_2025 MyBootstrapSite. All Rights Reserved.</p>
+  </footer>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+  <!-- Bootstrap JS (with Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+   <script>
+        const eyy = document.getElementById('eyy');
+
+        // Image sources
+  const original = 'images/eyy_me.jpg';
+  const afterClick = 'images/bleee.jpg';
+
+  eyy.addEventListener('click', () => {
+    // Toggle between the two images
+    if (eyy.src.includes('eyy')) {
+      eyy.src = afterClick;
+    } else {
+      eyy.src = original;
+    }
+  });
+
+ 
+
+document.querySelectorAll('.flip-card').forEach(card => {
+  card.addEventListener('click', function (e) {
+    // Don't flip if clicked on video
+    if (e.target.tagName.toLowerCase() === 'video') {
+      e.stopPropagation();
+      return;
+    }
+
+    // Don't flip if clicked inside dropdown
+    if (e.target.closest('.dropdown')) {
+      e.stopPropagation();
+      return;
+    }
+
+    this.classList.toggle('flipped');
+  });
+});
+
+
+    </script>
+</body>
+</html>
